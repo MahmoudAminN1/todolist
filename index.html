@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>todos</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <header>
+        <h1>todos</h1>
+    </header>
+
+    <div id="container">
+        <!-- new task row -->
+        <div class="newTask">
+            <input id="input" type="text" placeholder="What needs to be done?" autofocus />
+        </div>
+
+        <!-- mark all as complete -->
+        <div class="markAll" id="mark-all">
+            <a href="#" class="icon-checkbox" id="toggle-all"></a>
+            <span>Mark all as complete</span>
+        </div>
+
+        <!-- task list -->
+        <ul class="taskList" id="menu-list"></ul>
+
+        <!-- footer -->
+        <footer>
+            <div>
+                <span id="counter">0</span> items left
+            </div>
+            <button id="clear">Clear all</button>
+        </footer>
+    </div>
+
+    <script src="./main.js"></script>
+</body>
+</html>

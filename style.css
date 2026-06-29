@@ -1,0 +1,329 @@
+/* ─── reset & base ─── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ddd;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    padding: 20px 10px;
+}
+
+/* ─── header ─── */
+header {
+    width: 440px;
+    max-width: 100%;
+    margin: 0 auto 10px;
+    padding: 10px 0;
+    background-color: #fff;
+    border: 2px solid #aaa;
+    border-radius: 5px;
+}
+
+header h1 {
+    text-align: center;
+    padding: 5px 0;
+    margin: 0;
+    font-size: 54px;
+    color: #333;
+    letter-spacing: -1px;
+}
+
+/* ─── container ─── */
+#container {
+    display: block;
+    background-color: #fff;
+    border: 2px solid #aaa;
+    border-radius: 5px;
+    margin: 0 auto;
+    width: 440px;
+    max-width: 100%;
+    padding-bottom: 4px;
+}
+
+/* ─── new task input ─── */
+.newTask {
+    margin: 0 10px;
+}
+
+#container input[type="text"] {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    box-shadow: rgba(0, 0, 0, 0.5) 0 1px 1px 0 inset;
+    margin: 10px 0;
+    padding: 8px 8px;
+    font-size: 24px;
+    width: 100%;
+    outline: none;
+    font-family: inherit;
+}
+
+#container input[type="text"]:focus {
+    border-color: #888;
+}
+
+/* ─── icons (glyphicons sprite) ─── */
+[class^="icon-"],
+[class*=" icon-"] {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 14px;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3wkBFSw3t2bTgAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAABhUlEQVR42u3dO4rDQBRA0RchKxHCKzF0BVmDF6AVpJKlSwtZgpV0aSPpROA8MoQJZkaP8o374D4omI+poC/O5/M5z/M8z/M8z/M8z/M8z/M8z/M8z1+vr9fr9Xq9Xq/X6/X6uL6P9/t9//1+v9/v9/v9fr/f7/f7/f66vq/3+31/fL/f7/f7/X6/3+/3+/1+v9/v9/v7vr7v9/v9/fH9fr/f7/f7/X6/3+/3+/1+v9/v7/v7fr/f3x/f7/f7/X6/3+/3+/1+v9/v9/v7/r7v9/v9/fH9fr/f7/f7/X6/3+/3+/1+v9/v7/v7fr/f3x/f7/f7/X6/3+/3+/1+v9/v9/v7/r7v9/v9/fH9fr/f7/f7/X6/3+/3+/1+v9/v7/v7fr/f3x/f7/f7/X6/3+/3+/1+v9/v9/v7/r7v9/v9/fH9fr/f7/f7/X6/3+/3+/1+v9/v7/v7fr/f3x/f7/f7/X6/3+/3+/1+v9/v9/v7/r7v9/v9/fH9fr/f7/f7/X6/3+/3+/1+v9/v7/v7fr/f3x/f7/f7/X6/3+/3+/1+v9/v9/v7/r7/AduLBm5Jhc9lAAAAAElFTkSuQmCC');
+    background-repeat: no-repeat;
+    vertical-align: middle;
+}
+
+.icon-delete {
+    background-position: -98px -912px;
+}
+
+/* ─── improved custom checkbox ─── */
+.icon-checkbox {
+    /* override sprite */
+    background-image: none !important;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #bbb;
+    border-radius: 4px;
+    background-color: #fff;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.icon-checkbox::after {
+    content: "✓";
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.icon-checkbox.checked {
+    background-color: #4a7a9c;
+    border-color: #4a7a9c;
+}
+
+.icon-checkbox.checked::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.icon-checkbox:hover:not(.checked) {
+    border-color: #888;
+    background-color: #f5f5f5;
+}
+
+.icon-checkbox.checked:hover {
+    background-color: #3a6690;
+    border-color: #3a6690;
+}
+
+/* "Mark all" checkbox – same style but slightly larger if needed */
+.markAll .icon-checkbox {
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+}
+
+/* ─── delete icon (keep as sprite) ─── */
+a.icon-delete {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+/* ─── mark all link ─── */
+.markAll {
+    cursor: pointer;
+    margin-left: 12px;
+    margin-bottom: 20px;
+    user-select: none;
+}
+
+.markAll span {
+    font-size: 14px;
+    vertical-align: middle;
+    margin-left: 2px;
+    color: #333;
+}
+
+/* ─── task list ─── */
+.taskList {
+    margin: 0 10px;
+    padding: 0;
+    width: auto;
+    font-size: 20px;
+    list-style: none;
+}
+
+.taskList .task {
+    list-style-type: none;
+    margin: 0 0 3px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    border: 1px solid #fff;
+    border-radius: 2px;
+    gap: 6px;
+    min-height: 38px;
+}
+
+.taskList .task:hover {
+    background: #f5f5f5;
+    border-color: #e0e0e0;
+}
+
+/* checked (completed) state */
+.taskList .task.completed .todo-text {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.taskList .task .todo-text {
+    flex: 1;
+    margin: 0;
+    padding: 2px 0;
+    line-height: 32px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 20px;
+    color: #333;
+    cursor: default;
+}
+
+/* edit input (hidden by default) */
+.taskList .task .editTaskView {
+    display: none;
+    width: 100%;
+    padding: 4px 6px;
+    font-size: 20px;
+    font-family: inherit;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    outline: none;
+    background: #fff;
+}
+
+.taskList .task.editing .todo-text {
+    display: none;
+}
+
+.taskList .task.editing .editTaskView {
+    display: block;
+}
+
+/* delete icon */
+.taskList .task a.icon-delete {
+    vertical-align: middle;
+    opacity: 0;
+    cursor: pointer;
+    text-decoration: none;
+    flex-shrink: 0;
+    margin-right: 2px;
+}
+
+.taskList .task:hover a.icon-delete {
+    opacity: 0.3;
+}
+
+.taskList .task a.icon-delete:hover {
+    opacity: 1 !important;
+}
+
+/* checkbox icon – now custom, but we keep the class */
+.taskList .task a.icon-checkbox {
+    flex-shrink: 0;
+    cursor: pointer;
+    text-decoration: none;
+    margin-right: 5px;
+}
+
+/* ─── footer ─── */
+#container footer {
+    background-color: #ff8e7b;
+    position: relative;
+    clear: both;
+    padding: 5px 10px;
+    margin-top: 10px;
+    border-radius: 0 0 3px 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#container footer div {
+    color: #fff;
+    font-size: 14px;
+    line-height: 24px;
+}
+
+#container footer button {
+    color: #fff;
+    background-color: #c94c3a;
+    cursor: pointer;
+    border: 1px solid #f3b8ae;
+    box-shadow: rgba(0, 0, 0, 0.2) 2px 2px 5px;
+    border-radius: 5px;
+    font-size: 12px;
+    padding: 2px 12px;
+    font-family: inherit;
+    transition: background 0.15s;
+}
+
+#container footer button:hover {
+    background-color: #b03d2e;
+}
+
+/* ─── responsive ─── */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 36px;
+    }
+
+    #container input[type="text"] {
+        font-size: 18px;
+        padding: 6px 8px;
+    }
+
+    .taskList .task .todo-text {
+        font-size: 16px;
+        line-height: 28px;
+    }
+
+    .taskList .task .editTaskView {
+        font-size: 16px;
+    }
+
+    .markAll span {
+        font-size: 12px;
+    }
+
+    #container footer div {
+        font-size: 12px;
+    }
+
+    #container footer button {
+        font-size: 11px;
+        padding: 2px 10px;
+    }
+
+    .icon-checkbox {
+        width: 22px;
+        height: 22px;
+    }
+    .icon-checkbox::after {
+        font-size: 14px;
+    }
+}
